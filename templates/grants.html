@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Access Grants | DB Access Governance{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Active permissions</p><h1>Access Grants</h1></div></header>
+<section class="panel table-panel"><table><thead><tr><th>User</th><th>Database</th><th>Permission</th><th>Grant type</th><th>Expiry</th><th>Status</th><th></th></tr></thead><tbody>
+{% for grant in grants %}<tr><td><strong>{{ grant.user.name }}</strong></td><td>{{ grant.database.name }}</td><td>{{ grant.permission }}</td><td>{{ grant.grant_type }}</td><td>{{ grant.expiry_date.strftime('%b %d, %Y') if grant.expiry_date else 'Never' }}</td><td><span class="badge {{ 'green-badge' if grant.status == 'Active' else 'gray-badge' }}">{{ grant.status }}</span></td><td>{% if grant.status == 'Active' %}<form method="post" action="{{ url_for('revoke_grant', grant_id=grant.id) }}"><button class="reject">Revoke</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

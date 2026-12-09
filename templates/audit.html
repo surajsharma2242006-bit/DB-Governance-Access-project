@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs | DB Access Governance{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Activity trail</p><h1>Audit Logs</h1></div></header>
+<section class="panel table-panel"><table><thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Details</th><th>Status</th></tr></thead><tbody>
+{% for log in logs %}<tr><td>{{ log.created_at.strftime('%b %d, %Y · %H:%M') }}</td><td><strong>{{ log.action }}</strong></td><td>{{ log.actor }}</td><td>{{ log.details or '—' }}</td><td><span class="badge {{ 'green-badge' if log.status == 'Success' else ('amber-badge' if log.status == 'Warning' else 'red-badge') }}">{{ log.status }}</span></td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

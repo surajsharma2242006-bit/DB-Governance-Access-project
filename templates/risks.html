@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Security Risks | DB Access Governance{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Risk monitoring</p><h1>Security Risks</h1></div></header>
+<section class="risk-list">{% for risk in risks %}<article class="risk-card"><div class="risk-severity {{ risk.severity|lower }}">{{ risk.severity }}</div><div class="risk-main"><h2>{{ risk.title }}</h2><p>{{ risk.description }}</p><small>{{ risk.risk_type }} · Detected {{ risk.detected_at.strftime('%b %d, %Y') }}</small></div><span class="badge {{ 'green-badge' if risk.status == 'Resolved' else 'amber-badge' }}">{{ risk.status }}</span>{% if risk.status != 'Resolved' %}<form method="post" action="{{ url_for('resolve_risk', risk_id=risk.id) }}"><button class="text-button">Resolve</button></form>{% endif %}</article>{% endfor %}</section>
+{% endblock %}

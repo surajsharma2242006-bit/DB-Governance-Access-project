@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Users | DB Access Governance{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Identity management</p><h1>Users</h1></div><button class="primary" onclick="document.querySelector('.modal').showModal()">+ Add User</button></header>
+<section class="panel table-panel">
+  <table><thead><tr><th>User</th><th>Department</th><th>Role</th><th>Status</th><th>Added</th><th></th></tr></thead><tbody>
+  {% for user in users %}<tr><td><div class="table-user"><div class="avatar">{{ user.name[0] }}</div><div><strong>{{ user.name }}</strong><small>{{ user.email }}</small></div></div></td><td>{{ user.department.name if user.department else '—' }}</td><td>{{ user.role }}</td><td><span class="badge {{ 'green-badge' if user.status == 'Active' else 'gray-badge' }}">{{ user.status }}</span></td><td>{{ user.created_at.strftime('%b %d, %Y') }}</td><td><form method="post" action="{{ url_for('toggle_user', user_id=user.id) }}"><button class="text-button">{{ 'Deactivate' if user.status == 'Active' else 'Activate' }}</button></form></td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<dialog class="modal"><form method="post" action="{{ url_for('add_user') }}"><div class="modal-head"><h2>Add User</h2><button type="button" onclick="this.closest('dialog').close()">×</button></div><label>Full name</label><input name="name" required><label>Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="password" value="password"><label>Role</label><select name="role"><option>User</option><option>Admin</option></select><label>Department</label><select name="department_id">{% for department in departments %}<option value="{{ department.id }}">{{ department.name }}</option>{% endfor %}</select><button class="primary" type="submit">Add User</button></form></dialog>
+{% endblock %}

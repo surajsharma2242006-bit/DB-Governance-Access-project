@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | DB Access Governance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-brand"><span class="brand-mark">DB</span><div><strong>DB Access</strong><small>Governance</small></div></div>
+    <h1>Welcome back</h1>
+    <p>Sign in to manage database access</p>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+    <form method="post">
+      <label>Email address</label>
+      <input type="email" name="email" value="suraj.sharma@company.com" required>
+      <label>Password</label>
+      <input type="password" name="password" value="admin123" required>
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+</body>
+</html>

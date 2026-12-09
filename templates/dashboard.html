@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | DB Access Governance{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Overview</p><h1>Dashboard</h1></div><button class="icon-button">?</button></header>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-icon blue">♙</div><div><small>Total Users</small><strong>{{ user_count }}</strong><em>+4 this month</em></div></article>
+  <article class="stat-card"><div class="stat-icon purple">▦</div><div><small>Databases</small><strong>{{ database_count }}</strong><em>Across 3 environments</em></div></article>
+  <article class="stat-card"><div class="stat-icon amber">✓</div><div><small>Pending Requests</small><strong>{{ pending_count }}</strong><em>Requires review</em></div></article>
+  <article class="stat-card"><div class="stat-icon green">◇</div><div><small>Active Grants</small><strong>{{ grant_count }}</strong><em>4 expire soon</em></div></article>
+  <article class="stat-card"><div class="stat-icon red">⚠</div><div><small>Open Risks</small><strong>{{ risk_count }}</strong><em>1 high severity</em></div></article>
+</section>
+<section class="dashboard-grid">
+  <article class="panel"><div class="panel-header"><div><h2>Pending Access Requests</h2><p>Requests awaiting administrator approval</p></div><a href="{{ url_for('requests_page') }}">View all</a></div>
+    {% for item in pending_requests %}
+    <div class="request-row"><div class="avatar">{{ item.user.name[0] }}</div><div class="row-main"><strong>{{ item.user.name }}</strong><small>{{ item.database.name }} · {{ item.permission }}</small></div><span class="badge amber-badge">Pending</span></div>
+    {% else %}<p class="empty">No pending requests</p>{% endfor %}
+  </article>
+  <article class="panel"><div class="panel-header"><div><h2>Recent Activity</h2><p>Latest audit trail events</p></div><a href="{{ url_for('audit') }}">View all</a></div>
+    {% for log in recent_logs %}
+    <div class="activity-row"><span class="activity-dot {{ log.status|lower }}"></span><div><strong>{{ log.action }}</strong><small>{{ log.actor }} · {{ log.created_at.strftime('%b %d, %H:%M') }}</small></div><span class="badge {{ 'green-badge' if log.status == 'Success' else 'amber-badge' }}">{{ log.status }}</span></div>
+    {% endfor %}
+  </article>
+</section>
+{% endblock %}
